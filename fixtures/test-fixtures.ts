@@ -3,6 +3,7 @@ import { DynamicControls } from '../pages/dynamic-controls-page';
 import { CheckboxControls } from '../pages/checkbox-input-page';
 import { DropdownControls } from '../pages/select-dropdown-page';
 import { LoginPage } from '../pages/login-page';
+import { FileUploadPage } from '../pages/file-upload-page';
 
 
 type Fixtures = {
@@ -10,6 +11,7 @@ type Fixtures = {
     checkboxControlPage: CheckboxControls;
     dropdownControlPage: DropdownControls;
     loginPage: LoginPage;
+    fileUploadPage: FileUploadPage;
 }
 
 export const test = base.extend<Fixtures>({
@@ -25,10 +27,22 @@ export const test = base.extend<Fixtures>({
         await use(checkboxControlPage);
     },
 
+    dropdownControlPage: async ({ page }, use) => {
+        const dropdownControlPage = new DropdownControls(page)
+        await dropdownControlPage.goto();
+        await use(dropdownControlPage);
+    },
+
     loginPage: async ({ page }, use) => {
         const loginPage = new LoginPage(page)
         await loginPage.goto();
         await use(loginPage);
+    },
+
+    fileUploadPage: async ({ page }, use) => {
+        const fileUploadPage = new FileUploadPage(page)
+        await fileUploadPage.goto();
+        await use(fileUploadPage);
     },
 })
 
