@@ -2,11 +2,14 @@ import { test as base } from '@playwright/test';
 import { DynamicControls } from '../pages/dynamic-controls-page';
 import { CheckboxControls } from '../pages/checkbox-input-page';
 import { DropdownControls } from '../pages/select-dropdown-page';
+import { LoginPage } from '../pages/login-page';
+
 
 type Fixtures = {
     dynamicControlPage: DynamicControls;
     checkboxControlPage: CheckboxControls;
-    dropdownControlPage: DropdownControls
+    dropdownControlPage: DropdownControls;
+    loginPage: LoginPage;
 }
 
 export const test = base.extend<Fixtures>({
@@ -21,10 +24,11 @@ export const test = base.extend<Fixtures>({
         await checkboxControlPage.goto();
         await use(checkboxControlPage);
     },
-    dropdownControlPage: async ({ page }, use) => {
-        const dropdownControlPage = new DropdownControls(page)
-        await dropdownControlPage.goto();
-        await use(dropdownControlPage);
+
+    loginPage: async ({ page }, use) => {
+        const loginPage = new LoginPage(page)
+        await loginPage.goto();
+        await use(loginPage);
     },
 })
 
