@@ -1,49 +1,45 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page } from "@playwright/test";
 
 export class DynamicControls {
+  readonly page: Page;
+  readonly removeButton: Locator;
+  readonly addButton: Locator;
+  readonly message: Locator;
+  readonly checkbox: Locator;
 
-    readonly page: Page;
-    readonly removeButton: Locator;
-    readonly addButton: Locator;
-    readonly message: Locator;
-    readonly checkbox: Locator;
+  readonly textbox: Locator;
+  readonly enableButton: Locator;
+  readonly disableButton: Locator;
 
-    readonly textbox: Locator;
-    readonly enableButton: Locator;
-    readonly disableButton: Locator;
+  constructor(page: Page) {
+    this.page = page;
+    this.removeButton = page.getByRole("button", { name: "Remove" });
+    this.addButton = page.getByRole("button", { name: "Add" });
+    this.message = page.locator("#message");
+    this.checkbox = page.getByRole("checkbox");
 
-    constructor(page: Page) {
+    this.textbox = page.getByRole("textbox");
+    this.enableButton = page.getByRole("button", { name: "Enable" });
+    this.disableButton = page.getByRole("button", { name: "Disable" });
+  }
 
-        this.page = page;
-        this.removeButton = page.getByRole('button', { name: 'Remove' });
-        this.addButton = page.getByRole('button', { name: 'Add' });
-        this.message = page.locator('#message');
-        this.checkbox = page.getByRole('checkbox');
+  async goto() {
+    await this.page.goto("/dynamic_controls");
+  }
 
-        this.textbox = page.getByRole('textbox');
-        this.enableButton = page.getByRole('button', { name: 'Enable' });
-        this.disableButton = page.getByRole('button', { name: 'Disable' });
+  async clickRemoveButton() {
+    await this.removeButton.click();
+  }
 
-    }
+  async clickAddButton() {
+    await this.addButton.click();
+  }
 
-    async goto() {
-        await this.page.goto('/dynamic_controls');
-    }
+  async clickEnableButton() {
+    await this.enableButton.click();
+  }
 
-    async clickRemoveButton() {
-        await this.removeButton.click();
-    }
-
-    async clickAddButton() {
-        await this.addButton.click();
-    }
-
-    async clickEnableButton() {
-        await this.enableButton.click();
-    }
-
-    async clickDisableButton() {
-        await this.disableButton.click();
-    }
-
+  async clickDisableButton() {
+    await this.disableButton.click();
+  }
 }

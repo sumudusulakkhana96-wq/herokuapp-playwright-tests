@@ -11,7 +11,8 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3"
   },
   "dependencies": {
     "dotenv": "^18.0.10"
